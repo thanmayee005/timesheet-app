@@ -1,0 +1,77 @@
+.timesheet-list {
+    margin-top: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.timesheet-list h2 {
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.search-container {
+    margin-bottom: 20px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 6px rgba(37,99,235,0.2);
+}
+
+.timesheet-list table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.timesheet-list th {
+    background: #2563eb;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+.timesheet-list td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.timesheet-list tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.timesheet-list tr:hover {
+    background: #eef4ff;
+}
+
+.action-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.edit-btn {
+    background: #16a34a;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.action-btn:hover {
+    opacity: 0.9;
+}

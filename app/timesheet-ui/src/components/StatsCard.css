@@ -1,0 +1,35 @@
+.stats-card{
+    background:#ffffff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:all .3s ease;
+    cursor:pointer;
+}
+
+.stats-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px rgba(37,99,235,.15);
+}
+
+.stats-top{
+    height:8px;
+}
+
+.stats-body{
+    padding:25px;
+}
+
+.stats-body h2{
+    margin:0;
+    font-size:40px;
+    font-weight:700;
+    color:#111827;
+}
+
+.stats-body p{
+    margin-top:12px;
+    font-size:16px;
+    color:#6b7280;
+    font-weight:500;
+}

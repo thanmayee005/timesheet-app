@@ -1,0 +1,16 @@
+ID,projectId,projectName,client
+1,P001,CAP Project,SAP
+2,P002,Timesheet System,ABC Technologies
+3,P003,Employee Portal,TCS
+4,P004,Inventory Management,Infosys
+5,P005,Payroll System,Wipro
+6,P006,CRM Application,Accenture
+7,P007,E-Commerce Platform,Amazon
+8,P008,Banking Dashboard,HDFC Bank
+9,P009,Healthcare Portal,Apollo Hospitals
+10,P010,Learning Management System,Coursera
+11,P011,HR Management,Deloitte
+12,P012,Expense Tracker,Cognizant
+13,P013,Supply Chain Portal,Flipkart
+14,P014,Retail Analytics,Reliance Retail
+15,P015,Customer Support Portal,Zoho

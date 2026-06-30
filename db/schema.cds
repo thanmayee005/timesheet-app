@@ -22,7 +22,7 @@ entity Timesheet : cuid, managed {
 
     employee  : Association to Employee;
     entries   : Composition of many TimesheetEntry
-                    on entries.timesheet = $self;
+    on entries.timesheet = $self;
 }
 
 entity TimesheetEntry : cuid, managed {

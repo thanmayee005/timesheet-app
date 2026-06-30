@@ -1,0 +1,38 @@
+.timesheet-form{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.timesheet-form h2{
+    margin-bottom:20px;
+}
+
+.timesheet-form form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.timesheet-form input,
+.timesheet-form textarea{
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.timesheet-form button{
+    background:#0a6ed1;
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.timesheet-form button:hover{
+    background:#0854a0;
+}

@@ -1,0 +1,16 @@
+ID,empId,name,email,department
+1,E001,John,john@test.com,IT
+2,E002,Alice,alice@test.com,HR
+3,E003,Rahul,rahul@test.com,Finance
+4,E004,Priya,priya@test.com,Marketing
+5,E005,Arjun,arjun@test.com,IT
+6,E006,Sneha,sneha@test.com,Sales
+7,E007,Vikram,vikram@test.com,Operations
+8,E008,Ananya,ananya@test.com,HR
+9,E009,Kiran,kiran@test.com,Finance
+10,E010,Meghana,meghana@test.com,IT
+11,E011,Rohit,rohit@test.com,Support
+12,E012,Neha,neha@test.com,Testing
+13,E013,Akash,akash@test.com,Development
+14,E014,Divya,divya@test.com,UI/UX
+15,E015,Sanjay,sanjay@test.com,DevOps
