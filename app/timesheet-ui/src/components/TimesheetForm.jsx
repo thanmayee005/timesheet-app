@@ -1,11 +1,18 @@
 import { useState, useEffect } from "react";
 import api from "../services/api";
 import "../styles/timesheetForm.css";
-
-function TimesheetForm() {
+import "../styles/popup.css";
+function TimesheetForm({
+  selectedTimesheet,
+  setSelectedTimesheet,
+  refreshList,
+  setRefreshList
+}) {
   const [employees, setEmployees] = useState([]);
   const [projects, setProjects] = useState([]);
-
+  const [showPopup, setShowPopup] = useState(false);
+  const [popupTitle, setPopupTitle] = useState("");
+  const [popupMessage, setPopupMessage] = useState("");
   const [formData, setFormData] = useState({
     employee: "",
     project: "",
@@ -13,85 +20,169 @@ function TimesheetForm() {
     hours: "",
     task: ""
   });
-
-  useEffect(() => {
+    useEffect(() => {
     loadEmployees();
     loadProjects();
   }, []);
+  useEffect(() => {
+    if (selectedTimesheet) {
 
-  const loadEmployees = async () => {
+      setFormData({
+        employee: selectedTimesheet.employee,
+        project: selectedTimesheet.project,
+        workDate: selectedTimesheet.workDate
+          ? selectedTimesheet.workDate.substring(0, 10)
+          : "",
+        hours: selectedTimesheet.hours,
+        task: selectedTimesheet.task
+      });
+    }
+  }, [selectedTimesheet]);
+    const loadEmployees = async () => {
     try {
+
       const response = await api.get("/Employees");
       setEmployees(response.data.value || []);
-    } catch (error) {
-      console.error("Error loading employees:", error);
+    }
+    catch (error) {
+      console.error(error);
     }
   };
 
   const loadProjects = async () => {
     try {
-      const response = await api.get("/Projects");
+     const response = await api.get("/Projects");
       setProjects(response.data.value || []);
-    } catch (error) {
-      console.error("Error loading projects:", error);
+    }
+    catch (error) {
+      console.error(error);
     }
   };
-
-  const handleChange = (e) => {
+    const handleChange = (e) => {
+    const { name, value } = e.target;
+    if (name === "hours") {
+      if (value !== "") {
+        const hours = Number(value);
+        if (hours < 0) return;
+        if (hours > 24) return;
+      }
+    }
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [name]: value
     });
   };
-
   const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    try {
-      // Create Timesheet
-      const timesheetResponse = await api.post("/Timesheets", {
-        weekStart: formData.workDate,
-        weekEnd: formData.workDate,
-        status: "Draft",
-        employee_ID: formData.employee
-      });
-
-      // Create Timesheet Entry
-      await api.post("/TimesheetEntries", {
-        workDate: formData.workDate,
-        hours: parseFloat(formData.hours),
-        task: formData.task,
-        project_ID: formData.project,
-        timesheet_ID: timesheetResponse.data.ID
-      });
-
-      alert("Timesheet Saved Successfully!");
-
-      setFormData({
-        employee: "",
-        project: "",
-        workDate: "",
-        hours: "",
-        task: ""
-      });
-
-    } catch (error) {
-      console.error("Error:", error);
-
-      if (error.response) {
-        console.log(error.response.data);
-      }
-
-      alert("Error Saving Timesheet");
+  e.preventDefault();
+  const hours = Number(formData.hours);
+  if (hours <= 0) {
+    setPopupTitle("Invalid Hours");
+    setPopupMessage("Hours worked must be greater than 0.");
+    setShowPopup(true);
+    return;
+  }
+  if (hours > 24) {
+    setPopupTitle("Invalid Hours");
+    setPopupMessage("Hours worked cannot exceed 24 hours.");
+    setShowPopup(true);
+    return;
+  }
+  try {
+    if (selectedTimesheet) {
+      await api.patch(
+        `/Timesheets(${selectedTimesheet.timesheetId})`,
+        {
+          weekStart: formData.workDate,
+          weekEnd: formData.workDate,
+          employee_ID: formData.employee
+        }
+      );
+      await api.patch(
+        `/TimesheetEntries(${selectedTimesheet.entryId})`,
+        {
+          workDate: formData.workDate,
+          hours: hours,
+          task: formData.task,
+          project_ID: formData.project
+        }
+      );
+      setPopupTitle("Success");
+      setPopupMessage("Timesheet updated successfully!");
+      setSelectedTimesheet(null);
     }
-  };
-
+    else {
+      const timesheetResponse = await api.post(
+        "/Timesheets",
+        {
+          weekStart: formData.workDate,
+          weekEnd: formData.workDate,
+          status: "Draft",
+          employee_ID: formData.employee
+        }
+      );
+      await api.post(
+        "/TimesheetEntries",
+        {
+          workDate: formData.workDate,
+          hours: hours,
+          task: formData.task,
+          project_ID: formData.project,
+          timesheet_ID: timesheetResponse.data.ID
+        }
+      );
+      setPopupTitle("Success");
+      setPopupMessage("Timesheet saved successfully!");
+    }
+    setShowPopup(true);
+    setRefreshList(!refreshList);
+    setFormData({
+      employee: "",
+      project: "",
+      workDate: "",
+      hours: "",
+      task: ""
+    });
+  }
+  catch (error) {
+  console.error("Update Error:", error);
+  console.error(error.response);
+  setPopupTitle("Error");
+  setPopupMessage(
+    error.response?.data?.error?.message || "Unable to save the timesheet."
+  );
+  setShowPopup(true);
+}
+};
   return (
     <div className="timesheet-form-container">
-      <h2>Create Timesheet</h2>
-
-      <form onSubmit={handleSubmit} className="timesheet-form">
-
+      {showPopup && (
+        <div className="popup-overlay">
+          <div className="popup-box">
+            <div className={`popup-icon ${
+            popupTitle === "Error" ? "error-icon" : "success-icon"}`}
+            >
+              {popupTitle === "Error" ? "✖" : "✓"}
+            </div>
+            <h3>{popupTitle}</h3>
+            <p>{popupMessage}</p>
+            <button
+              className="popup-btn"
+              onClick={() => setShowPopup(false)}
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
+      <h2>
+        {selectedTimesheet
+          ? "Update Timesheet"
+          : "Create Timesheet"}
+      </h2>
+      <form
+        onSubmit={handleSubmit}
+        className="timesheet-form"
+      >
         <div className="form-group">
           <label>Employee</label>
           <select
@@ -100,16 +191,19 @@ function TimesheetForm() {
             onChange={handleChange}
             required
           >
-            <option value="">Select Employee</option>
-
+            <option value="">
+              Select Employee
+            </option>
             {employees.map((employee) => (
-              <option key={employee.ID} value={employee.ID}>
+              <option
+                key={employee.ID}
+                value={employee.ID}
+              >
                 {employee.name}
               </option>
             ))}
           </select>
         </div>
-
         <div className="form-group">
           <label>Project</label>
           <select
@@ -118,16 +212,19 @@ function TimesheetForm() {
             onChange={handleChange}
             required
           >
-            <option value="">Select Project</option>
-
+            <option value="">
+              Select Project
+            </option>
             {projects.map((project) => (
-              <option key={project.ID} value={project.ID}>
+              <option
+                key={project.ID}
+                value={project.ID}
+              >
                 {project.projectName}
               </option>
             ))}
           </select>
         </div>
-
         <div className="form-group">
           <label>Work Date</label>
           <input
@@ -138,38 +235,59 @@ function TimesheetForm() {
             required
           />
         </div>
-
         <div className="form-group">
           <label>Hours Worked</label>
           <input
             type="number"
             name="hours"
-            placeholder="Enter hours"
             value={formData.hours}
             onChange={handleChange}
+            placeholder="Enter hours"
+            min="1"
+            max="24"
+            step="0.5"
             required
           />
         </div>
-
-        <div className="form-group">
+                <div className="form-group">
           <label>Task Description</label>
           <textarea
             name="task"
             rows="4"
-            placeholder="Describe the work completed"
             value={formData.task}
             onChange={handleChange}
+            placeholder="Describe the work completed"
             required
           />
         </div>
-
-        <button type="submit" className="save-btn">
-          Save Timesheet
+        <button
+          type="submit"
+          className="save-btn"
+        >
+          {selectedTimesheet
+            ? "Update Timesheet"
+            : "Save Timesheet"}
         </button>
-
+        {selectedTimesheet && (
+          <button
+            type="button"
+            className="cancel-btn"
+            onClick={() => {
+              setSelectedTimesheet(null);
+              setFormData({
+                employee: "",
+                project: "",
+                workDate: "",
+                hours: "",
+                task: ""
+              });
+            }}
+          >
+            Cancel
+          </button>
+        )}
       </form>
     </div>
   );
 }
-
 export default TimesheetForm;
