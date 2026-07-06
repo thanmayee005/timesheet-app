@@ -5,10 +5,10 @@ using { cuid, managed } from '@sap/cds/common';
 entity Employee : cuid, managed {
     empId       : String(20);
     name        : String(100);
-    email       : String(100);
+    email       : String(100); 
     department  : String(50);
 }
-
+ 
 entity Project : cuid, managed {
     projectId    : String(20);
     projectName  : String(100);
@@ -32,4 +32,12 @@ entity TimesheetEntry : cuid, managed {
 
     project       : Association to Project;
     timesheet     : Association to Timesheet;
+}
+
+entity Template : cuid, managed {
+    templateName : String(100);
+    employeeName : String(100);
+    projectName  : String(100);
+    task         : String(500);
+    hours        : Decimal(4,2);
 }

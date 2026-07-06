@@ -6,27 +6,22 @@
   transition: 0.3s;
   text-align: center;
 }
-
 .dashboard-card:hover {
   transform: translateY(-6px);
 }
-
 .card-icon {
   font-size: 45px;
   margin-bottom: 15px;
 }
-
 .dashboard-card h2 {
   color: #0f172a;
   margin-bottom: 10px;
 }
-
 .dashboard-card p {
   color: #64748b;
   line-height: 1.5;
   min-height: 55px;
 }
-
 .dashboard-card button {
   margin-top: 20px;
   background: #0a6ed1;
@@ -36,7 +31,6 @@
   border-radius: 8px;
   cursor: pointer;
 }
-
 .dashboard-card button:hover {
   background: #0854a0;
 }

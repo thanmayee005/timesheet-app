@@ -6,11 +6,8 @@ function QuickActions() {
 
   return (
     <div className="quick-actions">
-
       <h2>Quick Actions</h2>
-
       <div className="action-grid">
-
         <div
           className="action-card"
           onClick={() => navigate("/timesheets")}
@@ -46,9 +43,7 @@ function QuickActions() {
           <h4>Dashboard</h4>
           <p>View live project statistics.</p>
         </div>
-
       </div>
-
     </div>
   );
 }

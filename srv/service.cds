@@ -6,6 +6,7 @@ service TimesheetService {
     entity Projects as projection on db.Project;
     entity Timesheets as projection on db.Timesheet;
     entity TimesheetEntries as projection on db.TimesheetEntry;
+    entity Templates as projection on db.Template;
 
     action submitTimesheet(ID : UUID) returns String;
 

@@ -3,7 +3,6 @@ import api from "../services/api";
 import "./RecentTimesheets.css";
 
 function RecentTimesheets() {
-
   const [timesheets, setTimesheets] = useState([]);
 
   useEffect(() => {
@@ -15,7 +14,6 @@ function RecentTimesheets() {
       const response = await api.get(
         "/Timesheets?$expand=employee,entries($expand=project)"
       );
-
       setTimesheets(response.data.value || []);
     } catch (error) {
       console.error(error);
@@ -24,13 +22,9 @@ function RecentTimesheets() {
 
   return (
     <div className="recent-table">
-
       <h2>Recent Timesheets</h2>
-
       <table>
-
         <thead>
-
           <tr>
             <th>Employee</th>
             <th>Project</th>
@@ -38,33 +32,23 @@ function RecentTimesheets() {
             <th>Hours</th>
             <th>Status</th>
           </tr>
-
         </thead>
 
         <tbody>
-
           {timesheets.length === 0 ? (
-
             <tr>
               <td colSpan="5" style={{ textAlign: "center" }}>
                 No Timesheets Found
               </td>
             </tr>
-
           ) : (
-
             timesheets.slice(0, 5).map((timesheet) =>
               timesheet.entries.map((entry) => (
                 <tr key={entry.ID}>
-
                   <td>{timesheet.employee?.name}</td>
-
                   <td>{entry.project?.projectName}</td>
-
                   <td>{entry.workDate}</td>
-
                   <td>{entry.hours}</td>
-
                   <td>
                     <span
                       className={
@@ -76,17 +60,12 @@ function RecentTimesheets() {
                       {timesheet.status}
                     </span>
                   </td>
-
                 </tr>
               ))
             )
-
           )}
-
         </tbody>
-
       </table>
-
     </div>
   );
 }

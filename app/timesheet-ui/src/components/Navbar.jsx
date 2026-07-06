@@ -7,7 +7,6 @@ function Navbar() {
         <h2>Timesheet Management System</h2>
         <p>Manage employees, projects and timesheets</p>
       </div>
-
       <div className="user-info">
         <span>👋 Welcome</span>
       </div>

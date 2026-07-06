@@ -4,14 +4,12 @@ import "../styles/sidebar.css";
 function Sidebar() {
   return (
     <div className="sidebar">
-
       <div className="logo">
         <h2>📋 Timesheet</h2>
         <p>Management System</p>
       </div>
 
       <ul>
-
         <li>
           <NavLink
             to="/"
@@ -55,9 +53,7 @@ function Sidebar() {
             📁 Projects
           </NavLink>
         </li>
-
       </ul>
-
     </div>
   );
 }

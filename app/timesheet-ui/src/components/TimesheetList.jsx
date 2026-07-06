@@ -7,7 +7,6 @@ function TimesheetList({
   setSelectedTimesheet,
   refreshList
 }) {
-
   const [timesheets, setTimesheets] = useState([]);
   const [search, setSearch] = useState("");
   const [showDeletePopup, setShowDeletePopup] = useState(false);
@@ -74,7 +73,6 @@ function TimesheetList({
   };
 
   const editTimesheet = (timesheet, entry) => {
-
     console.log("========== EDIT CLICKED ==========");
     console.log("Complete Timesheet:", timesheet);
     console.log("Timesheet ID:", timesheet.ID);
@@ -102,15 +100,12 @@ function TimesheetList({
 
   return (
     <div className="timesheet-list">
-
       {showDeletePopup && (
         <div className="popup-overlay">
           <div className="popup-box">
             <h3>Delete Timesheet</h3>
 
-            <p>
-              Are you sure you want to delete this timesheet?
-            </p>
+            <p>Are you sure you want to delete this timesheet?</p>
 
             <div className="popup-buttons">
               <button
@@ -184,7 +179,7 @@ function TimesheetList({
         </thead>
 
         <tbody>
-                    {timesheets
+          {timesheets
             .filter((timesheet) => {
               const employee =
                 timesheet.employee?.name?.toLowerCase() || "";
@@ -218,12 +213,9 @@ function TimesheetList({
                   <td>{timesheet.status}</td>
 
                   <td>
-
                     <button
                       className="action-btn edit-btn"
-                      onClick={() =>
-                        editTimesheet(timesheet, entry)
-                      }
+                      onClick={() => editTimesheet(timesheet, entry)}
                     >
                       Edit
                     </button>
@@ -231,9 +223,7 @@ function TimesheetList({
                     {timesheet.status === "Draft" && (
                       <button
                         className="action-btn delete-btn"
-                        onClick={() =>
-                          deleteTimesheet(timesheet.ID)
-                        }
+                        onClick={() => deleteTimesheet(timesheet.ID)}
                       >
                         Delete
                       </button>
@@ -242,22 +232,17 @@ function TimesheetList({
                     {timesheet.status === "Draft" && (
                       <button
                         className="action-btn"
-                        style={{
-                          background: "#2563eb"
-                        }}
-                        onClick={() =>
-                          submitTimesheet(timesheet.ID)
-                        }
+                        style={{ background: "#2563eb" }}
+                        onClick={() => submitTimesheet(timesheet.ID)}
                       >
                         Submit
                       </button>
                     )}
-
                   </td>
                 </tr>
               ))
             )}
-                    </tbody>
+        </tbody>
       </table>
     </div>
   );
